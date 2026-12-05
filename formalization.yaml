@@ -1,0 +1,164 @@
+version: "v0.4"
+
+project:
+  name: "The Manickam-Miklos-Singhi Conjecture for n >= 8k^2 (Chowdhury-Sarkis-Shahriari 2014)"
+  description: >-
+    Lean 4 formalization of Theorem 1.4 of Chowdhury, Sarkis, and Shahriari
+    (Journal of Combinatorial Theory, Series A 128 (2014), 84-103), verifying
+    the 1988 Manickam-Miklos-Singhi conjecture in the quadratic regime
+    n >= 8 * k ^ 2: for any n >= 8 * k ^ 2 (k >= 1) and any real weights
+    x : Fin n -> R summing to zero, at least C(n - 1, k - 1) of the k-element
+    subsets of Fin n have nonnegative sum
+    (ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.variants.quadratic).
+    The library also proves the equality characterization of Theorem 1.4 showing
+    that when k >= 2 and equality holds, the family of nonnegative k-subsets is
+    a star centered at a single element (mms_quadratic_star_equality).
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05A20"]
+
+sources:
+  - title: "The Manickam-Miklos-Singhi conjectures for sets and vector spaces"
+    authors:
+      - "Ameera Chowdhury"
+      - "Ghassan Sarkis"
+      - "Shahriar Shahriari"
+    id: "doi:10.1016/j.jcta.2014.08.001"
+    type: "article"
+    location: "Journal of Combinatorial Theory, Series A 128 (2014), 84-103, Theorem 1.4 (arXiv:1309.2212)"
+    relationship: "adapts"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves the Manickam-Miklos-Singhi conjecture for n >= 8 * k ^ 2 together
+      with the star characterization of equality. Our Lean 4 proof replaces the
+      Bose-Mesner association-scheme matrix formulation and symmetric-group
+      expectations with direct Finset double-counting identities, an integer
+      binomial telescoping lemma with uniform denominator n - 1, and an
+      inductive bipartite double-count for the divisible k | m case.
+  - title: "On the number of nonnegative partial sums of a nonnegative sum"
+    authors:
+      - "Nachimuthu Manickam"
+      - "Dezso Miklos"
+    id: "MR0974690"
+    type: "inproceedings"
+    location: "Combinatorics (Eger, 1987), Colloq. Math. Soc. Janos Bolyai 52 (1988), 385-392"
+    relationship: "other"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Original formulation of the Manickam-Miklos-Singhi conjecture for sets.
+  - title: "First distribution invariants and EKR theorems"
+    authors:
+      - "Nachimuthu Manickam"
+      - "Navin M. Singhi"
+    id: "doi:10.1016/0097-3165(88)90077-5"
+    type: "article"
+    location: "Journal of Combinatorial Theory, Series A 48 (1988), 91-103"
+    relationship: "adapts"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Introduced the distribution-invariant conjecture and proved the divisible
+      case k | n used in the disjoint negative-subset averaging step.
+  - title: "FormalConjectures/Paper/ManickamMiklosSinghiConjecture.lean in google-deepmind/formal-conjectures"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/4cd9f908559b43f5c381bd90efdee87d94377ad2/FormalConjectures/Paper/ManickamMiklosSinghiConjecture.lean"
+    type: "formalization"
+    relationship: "other"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      The definition nonnegSubsetCount and the target theorem statement
+      manickam_miklos_singhi_conjecture.variants.quadratic in Challenge.lean and
+      Solution.lean are copied verbatim from this repository.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: >-
+      Uses FormalConjectures/Paper/ManickamMiklosSinghiConjecture.lean
+      (Apache-2.0) verbatim for nonnegSubsetCount and the target statement
+      manickam_miklos_singhi_conjecture.variants.quadratic in Challenge.lean.
+
+status:
+  scope: >-
+    Proves Chowdhury-Sarkis-Shahriari's quadratic Manickam-Miklos-Singhi theorem
+    for n >= 8 * k ^ 2
+    (ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.variants.quadratic)
+    and the star equality characterization (mms_quadratic_star_equality).
+    Pokrovskiy's linear bound with C = 10^46 and the full n >= 4k conjecture
+    remain outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.variants.quadratic"
+      file: "Solution.lean"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)", "Claude (Anthropic)"]
+      framework: "Gemini web app in Task mode (proof development) and Claude Code (independent compilation and comparator checks)"
+      tool_setup: >-
+        An AI coding agent designed the integer binomial telescoping and
+        bipartite double-counting adaptation of Chowdhury-Sarkis-Shahriari
+        (2014), wrote the modular Lean 4 development (Defs, DoubleCount,
+        Averaging, MainTheorem), and verified Solution against Challenge with
+        lake comparator (Lean, NanoDa, and con-ron kernels) on Lean v4.37.0-rc1.
+        No human edited the Lean source.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        Selected autonomously from open research-solved declarations in
+        google-deepmind/formal-conjectures as a self-contained published-paper
+        formalization target.
+  spend_usd: "not tracked"
+  notes: >-
+    Produced by an AI coding agent and mechanically verified by Lean, NanoDa,
+    and con-ron via lake comparator. The human author directed the work and is
+    responsible for the repository, without line-by-line manual proof review.
+
+fidelity:
+  divergences: >-
+    None in the statement: nonnegSubsetCount and
+    manickam_miklos_singhi_conjecture.variants.quadratic match
+    FormalConjectures/Paper/ManickamMiklosSinghiConjecture.lean
+    character-for-character (importing Mathlib directly instead of
+    FormalConjecturesUtil).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statements were compared textually with
+    FormalConjectures/Paper/ManickamMiklosSinghiConjecture.lean. lake comparator
+    from Lean v4.37.0-rc1 accepted Solution against Challenge across all three
+    kernels (Lean default kernel, NanoDa, and con-ron), and every theorem
+    depends only on propext, Classical.choice, and Quot.sound.
+
+alignment:
+  namespace: "ManickamMiklosSinghiConjecture"
+  statements:
+    - source: "Chowdhury, Sarkis, and Shahriari (2014), Theorem 1.4; FormalConjectures/Paper/ManickamMiklosSinghiConjecture.lean"
+      lean: "ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.variants.quadratic"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to the formal-conjectures declaration of the same name."
+
+acknowledgements: >-
+  Mathlib; Ameera Chowdhury, Ghassan Sarkis, Shahriar Shahriari, Nachimuthu
+  Manickam, Dezso Miklos, and Navin M. Singhi;
+  google-deepmind/formal-conjectures.
